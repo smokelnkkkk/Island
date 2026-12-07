@@ -1,0 +1,69 @@
+<Window x:Class="MouseBattery.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="MouseBattery" Width="374" MaxHeight="710"
+        SizeToContent="Height" AllowsTransparency="True" WindowStyle="None" Background="Transparent"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen" FontFamily="Segoe UI Variable, Segoe UI" FontSize="13"
+        UseLayoutRounding="True">
+  <Border x:Name="Surface" CornerRadius="27" Margin="8" BorderThickness="1" Padding="20">
+    <DockPanel>
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,18">
+        <Button DockPanel.Dock="Right" x:Name="HideButton" ToolTip="Свернуть в трей" Padding="10,7" Margin="0"/>
+        <StackPanel x:Name="Caption" Orientation="Horizontal" Background="Transparent">
+          <ContentControl x:Name="MouseIcon" Margin="0,0,8,0" VerticalAlignment="Center"/>
+          <TextBlock Text="MouseBattery" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center"/>
+        </StackPanel>
+      </DockPanel>
+      <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel>
+          <TextBlock Text="Attack Shark R1" FontSize="18" FontWeight="SemiBold"/>
+          <Grid Margin="0,2,0,5">
+            <TextBlock x:Name="PercentText" Text="—" FontSize="64" FontWeight="Light" VerticalAlignment="Center"/>
+            <Border Width="72" Height="30" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,6,0"
+                    BorderBrush="#8592A3" BorderThickness="1.5" CornerRadius="9" Padding="3">
+              <Border x:Name="ChargeBar" CornerRadius="5" Width="0" HorizontalAlignment="Left"/>
+            </Border>
+            <Border Width="4" Height="10" CornerRadius="1.5" HorizontalAlignment="Right" VerticalAlignment="Center" Background="#8592A3"/>
+          </Grid>
+          <TextBlock x:Name="Connection" FontWeight="SemiBold"/>
+          <TextBlock x:Name="Updated" Foreground="{StaticResource Muted}" Margin="0,4,0,12" TextWrapping="Wrap"/>
+          <WrapPanel>
+            <Button x:Name="RefreshButton" Content="Обновить"/>
+            <Button x:Name="SettingsButton" Content="Настройки"/>
+            <Button x:Name="DemoButton" Content="Разработчик"/>
+          </WrapPanel>
+          <StackPanel x:Name="Options" Visibility="Collapsed" Margin="0,10,0,0">
+            <TextBlock Text="Оформление" FontWeight="SemiBold" Margin="0,0,0,7"/>
+            <WrapPanel x:Name="Themes"/>
+            <StackPanel Orientation="Horizontal" Margin="0,2,0,8">
+              <TextBlock Text="Цвет" VerticalAlignment="Center" Margin="0,0,7,0"/>
+              <TextBox x:Name="TintInput" Width="73" MaxLength="7" ToolTip="#RRGGBB"/>
+              <TextBlock Text="Прозрачность" VerticalAlignment="Center" Margin="10,0,7,0"/>
+              <TextBox x:Name="OpacityInput" Width="51" MaxLength="3" ToolTip="20–100%"/>
+              <TextBlock Text="%" VerticalAlignment="Center" Margin="4,0,0,0"/>
+            </StackPanel>
+            <CheckBox x:Name="StartupInput" Content="Запускать с Windows" Margin="0,0,0,7"/>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+              <TextBlock Text="Повтор подключения" VerticalAlignment="Center" Margin="0,0,8,0"/>
+              <TextBox x:Name="IntervalInput" Width="45" MaxLength="2" ToolTip="1–60 минут"/>
+              <TextBlock Text="мин" VerticalAlignment="Center" Margin="5,0,0,0"/>
+            </StackPanel>
+            <TextBlock Text="Данные устаревают через два интервала без отчётов." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+            <TextBlock Text="Пороги предупреждений" FontWeight="SemiBold" Margin="0,0,0,6"/>
+            <StackPanel x:Name="ThresholdRows"/>
+            <StackPanel Orientation="Horizontal">
+              <TextBox x:Name="NewThreshold" Width="54" MaxLength="3" ToolTip="1–100%" Margin="0,0,7,6"/>
+              <Button x:Name="AddThreshold" Content="Добавить порог"/>
+            </StackPanel>
+          </StackPanel>
+          <StackPanel x:Name="Demo" Visibility="Collapsed" Margin="0,12,0,0">
+            <TextBlock Text="Демонстрационные данные" FontWeight="SemiBold" Foreground="#FFD08D" Margin="0,0,0,7"/>
+            <StackPanel Orientation="Horizontal">
+              <TextBox x:Name="DemoPercent" Width="56" MaxLength="3" Text="10" ToolTip="0–100%" Margin="0,0,7,6"/>
+              <Button x:Name="TestAlert" Content="Отправить тест"/>
+            </StackPanel>
+          </StackPanel>
+          <TextBlock x:Name="Feedback" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+        </StackPanel>
+      </ScrollViewer>
+    </DockPanel>
+  </Border>
+</Window>

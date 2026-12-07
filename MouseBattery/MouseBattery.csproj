@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ApplicationIcon>..\Assets\Island.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Authors>smokelnk</Authors>
+    <Company>smokelnk</Company>
+    <Copyright>Copyright (c) 2026 smokelnk</Copyright>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="System" />
+    <Using Include="System.Collections.Generic" />
+    <Using Include="System.Linq" />
+    <Using Include="System.Threading" />
+    <Using Include="System.Threading.Tasks" />
+    <Compile Include="..\Core\MouseBattery.cs" Link="Shared\MouseBattery.cs" />
+    <Compile Include="..\UI\IslandGlyph.cs" Link="Shared\IslandGlyph.cs" />
+    <Compile Include="..\Core\IslandSettings.cs" Link="Shared\IslandSettings.cs" />
+    <Compile Include="..\Core\WeatherData.cs" Link="Shared\WeatherData.cs" />
+    <Compile Include="..\Core\Activities.cs" Link="Shared\Activities.cs" />
+    <Compile Include="..\Core\TimelySchedule.cs" Link="Shared\TimelySchedule.cs" />
+    <Compile Include="..\Core\Earbuds.cs" Link="Shared\Earbuds.cs" />
+    <Compile Include="..\Core\PcMonitoring.cs" Link="Shared\PcMonitoring.cs" />
+    <None Include="..\Assets\Island.ico" Link="Island.ico" />
+  </ItemGroup>
+</Project>

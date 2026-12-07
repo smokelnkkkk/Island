@@ -1,0 +1,73 @@
+name: Windows build and tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      package_installer:
+        description: Build an unsigned installer for this run
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: 10.0.404
+
+      - name: Island tests
+        run: dotnet run --project .\Tests\Island.Tests.csproj -c Release
+
+      - name: Build Island and MouseBattery
+        run: |
+          dotnet build .\Island.csproj -c Release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build .\MouseBattery\MouseBattery.csproj -c Release
+
+      - name: Build and test Timely for Windows
+        run: .\Timely\build.cmd .\artifacts\timely test
+
+      - name: Build installer with Inno Setup 6.7.4
+        if: github.event_name == 'workflow_dispatch' && inputs.package_installer
+        run: |
+          $compilerRoot = Join-Path $env:RUNNER_TEMP 'inno-6.7.4'
+          New-Item -Path $compilerRoot -ItemType Directory | Out-Null
+          $installer = Join-Path $compilerRoot 'innosetup-6.7.4.exe'
+          $uri = 'https://github.com/jrsoftware/issrc/releases/download/is-6_7_4/innosetup-6.7.4.exe'
+          Invoke-WebRequest -Uri $uri -OutFile $installer
+          $sha = 'A549929319F9120716677C685535CA4671E4B937B5FDC87E2585F32D8EB30E8C'
+          if ((Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash -ne $sha) {
+            throw 'Unexpected Inno Setup SHA-256.'
+          }
+          $signature = Get-AuthenticodeSignature -LiteralPath $installer
+          if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'CN=Pyrsys B\.V\.') {
+            throw 'Inno Setup signature verification failed.'
+          }
+          $arguments = @('/PORTABLE=1','/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',
+            '/CURRENTUSER','/NOICONS', ('/DIR="' + $compilerRoot + '"'))
+          $setup = Start-Process -FilePath $installer -ArgumentList $arguments -WindowStyle Hidden -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "Inno Setup installation failed ($($setup.ExitCode))." }
+          .\installer\build.ps1 -InnoCompiler (Join-Path $compilerRoot 'ISCC.exe')
+          Get-FileHash -Path 'artifacts\installer\Island-Setup-*-x64.exe' -Algorithm SHA256
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: github.event_name == 'workflow_dispatch' && inputs.package_installer
+        with:
+          name: Island-Windows-x64
+          path: artifacts/installer/Island-Setup-*-x64.exe
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

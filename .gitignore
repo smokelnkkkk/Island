@@ -1,0 +1,27 @@
+bin/
+obj/
+release/
+.island-sdk/
+.island-dotnet-sdk.zip
+
+# Installer and local build output
+/artifacts/
+/.tools/
+
+# Local development and user data
+/.vs/
+/.local/
+/RELEASE_PROGRESS.md
+/SPEC.md
+/ROADMAP.md
+/promo-video/
+.env
+.env.*
+*.user
+*.suo
+*.log
+*.dmp
+*.tmp
+*.pfx
+*.p12
+*.key

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>Island.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Island.ico</ApplicationIcon>
+    <AssemblyName>Island</AssemblyName>
+    <Product>Island</Product>
+    <Authors>smokelnk</Authors>
+    <Company>smokelnk</Company>
+    <Copyright>Copyright (c) 2026 smokelnk</Copyright>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <DefaultItemExcludes>$(DefaultItemExcludes);bin/**;obj/**;release/**;artifacts/**;Timely/**</DefaultItemExcludes>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Tests\**\*.cs" />
+    <Compile Remove="MouseBattery\**\*.cs" />
+    <Page Remove="MouseBattery\**\*.xaml" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible problem in Island or a bundled component
+title: "[Bug] "
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Island
+        - Installer
+        - Timely for Windows
+        - MouseBattery
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Island version and Windows build
+      placeholder: Island 1.0.0, Windows 11 build 26100
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Actual and expected result
+      description: Include relevant hardware details. Remove personal data from logs and screenshots.
+    validations:
+      required: true
